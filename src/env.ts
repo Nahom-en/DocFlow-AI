@@ -6,8 +6,8 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-function parseEnv(): Env {
-  const result = envSchema.safeParse(process.env);
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const result = envSchema.safeParse(source);
 
   if (!result.success) {
     const issues = result.error.issues
@@ -19,4 +19,4 @@ function parseEnv(): Env {
   return result.data;
 }
 
-export const env = parseEnv();
+export const env = parseEnv(process.env);
